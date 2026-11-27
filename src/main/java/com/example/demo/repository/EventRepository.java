@@ -11,7 +11,7 @@ import com.example.demo.Entity.Event;
 
 public interface EventRepository extends JpaRepository<Event, Long> {
 
-	// Requête perso 1 : événements à venir dans une ville
+	// Requête perso 1 : événements avec ville et date 
 	@Query("SELECT e FROM Event e WHERE e.venue.city = :city AND e.startDate > :maintenant ORDER BY e.startDate ASC")
 	List<Event> trouverEvenementsAVenirParVille(@Param("city") String city,
 			@Param("maintenant") LocalDateTime maintenant);

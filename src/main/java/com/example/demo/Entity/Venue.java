@@ -12,9 +12,9 @@ import jakarta.persistence.Table;
 @Entity
 public class Venue {
 	@ManyToOne
-	
 	@JoinColumn(name = "category_id")
 	private Category category;
+	
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

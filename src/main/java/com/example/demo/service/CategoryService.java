@@ -1,44 +1,72 @@
+
 package com.example.demo.service;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.Entity.Category;
-import com.example.demo.repository.CategoryRepository;
 
 @Service
 public class CategoryService {
 
-    @Autowired
-    private CategoryRepository categoryRepository;
+    private final JdbcTemplate jdbcTemplate;
+
+    public CategoryService(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
 
     public Category ajouterCategorie(Category category) {
-        return categoryRepository.save(category);
+        jdbcTemplate.update(
+            "INSERT INTO categories (name, description) VALUES (?, ?)",
+            category.getName(),
+            category.getDescription()
+        );
+
+        Long id = jdbcTemplate.queryForObject(
+            "SELECT LAST_INSERT_ID()", Long.class
+        );
+
+        return trouverCategorieParId(id);
     }
 
     public List<Category> getAllCategories() {
-        return categoryRepository.findAll();
+        return jdbcTemplate.query(
+            "SELECT id, name, description FROM categories",
+            (rs, rowNum) -> new Category(
+                rs.getLong("id"),
+                rs.getString("name"),
+                rs.getString("description")
+            )
+        );
     }
 
     public Category trouverCategorieParId(Long id) {
-        return categoryRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Catégorie non trouvée"));
+        return jdbcTemplate.queryForObject(
+            "SELECT id, name, description FROM categories WHERE id = ?",
+            (rs, rowNum) -> new Category(
+                rs.getLong("id"),
+                rs.getString("name"),
+                rs.getString("description")
+            ),
+            id
+        );
     }
 
     public Category modifierCategorie(Long id, Category categoryDetails) {
-        Category category = trouverCategorieParId(id);
+        jdbcTemplate.update(
+            "UPDATE categories SET name = ?, description = ? WHERE id = ?",
+            categoryDetails.getName(),
+            categoryDetails.getDescription(),
+            id
+        );
 
-        category.setName(categoryDetails.getName());
-        category.setDescription(categoryDetails.getDescription());
-
-        return categoryRepository.save(category);
+        return trouverCategorieParId(id);
     }
 
     public Long supprimerCategorie(Long id) {
-        Category category = trouverCategorieParId(id);
-        categoryRepository.delete(category);
+        jdbcTemplate.update("DELETE FROM categories WHERE id = ?", id);
         return id;
     }
 }
