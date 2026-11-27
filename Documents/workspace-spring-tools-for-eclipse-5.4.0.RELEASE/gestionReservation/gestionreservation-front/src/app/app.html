@@ -1,0 +1,55 @@
+@if (isLoggedIn) {
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">GR</div>
+        <div>
+          <h2>GestionReservation</h2>
+          <span>Administration</span>
+        </div>
+      </div>
+
+      <div class="menu-title">MENU PRINCIPAL</div>
+
+      <nav class="navigation">
+        <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
+          <span>▦</span> Dashboard
+        </a>
+        <a routerLink="/categories" routerLinkActive="active" class="nav-link">
+          <span>▤</span> Categories
+        </a>
+        <a routerLink="/venues" routerLinkActive="active" class="nav-link">
+          <span>▣</span> Venues
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-avatar">A</div>
+        <div>
+          <strong>Administrator</strong>
+          <small>Gestionnaire</small>
+        </div>
+        <button (click)="logout()">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h3>Gestion de réservation</h3>
+          <p>Bienvenue dans votre espace d'administration</p>
+        </div>
+        <div class="profile">
+          <span class="profile-avatar">A</span>
+          <span>Admin</span>
+        </div>
+      </header>
+
+      <section class="page-content">
+        <router-outlet></router-outlet>
+      </section>
+    </main>
+  </div>
+} @else {
+  <router-outlet></router-outlet>
+}

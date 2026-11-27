@@ -1,0 +1,110 @@
+
+<div class="page-header">
+  <div>
+    <h2>Gestion des salles</h2>
+    <p>Ajouter, modifier et supprimer les salles</p>
+  </div>
+</div>
+
+<div class="venue-container">
+
+  <div class="form-card">
+    <h3>{{ editingId ? 'Modifier une salle' : 'Ajouter une salle' }}</h3>
+
+    <form (ngSubmit)="save()">
+      <div class="form-group">
+        <label>Nom de la salle</label>
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="form.name"
+          placeholder="Ex : Salle Carthage"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label>Ville</label>
+        <input
+          type="text"
+          name="city"
+          [(ngModel)]="form.city"
+          placeholder="Ex : Tunis"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label>Capacité</label>
+        <input
+          type="number"
+          name="capacity"
+          [(ngModel)]="form.capacity"
+          min="1"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label>Catégorie</label>
+        <select name="category" [(ngModel)]="form.category" [compareWith]="compareCategory">
+          <option [ngValue]="null">Choisir une catégorie</option>
+          @for (category of categories; track category.id) {
+            <option [ngValue]="category">{{ category.name }}</option>
+          }
+        </select>
+      </div>
+
+      @if (errorMessage) {
+        <p class="error-message">{{ errorMessage }}</p>
+      }
+
+      <div class="form-actions">
+        <button type="submit">
+          {{ editingId ? 'Modifier' : 'Ajouter' }}
+        </button>
+
+        @if (editingId) {
+          <button type="button" class="cancel-btn" (click)="resetForm()">
+            Annuler
+          </button>
+        }
+      </div>
+    </form>
+  </div>
+
+  <div class="table-card">
+    <h3>Liste des salles</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Ville</th>
+          <th>Capacité</th>
+          <th>Catégorie</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (venue of venues; track venue.id) {
+          <tr>
+            <td>{{ venue.id }}</td>
+            <td>{{ venue.name }}</td>
+            <td>{{ venue.city }}</td>
+            <td>{{ venue.capacity }}</td>
+            <td>{{ venue.category?.name || 'Non définie' }}</td>
+            <td>
+              <button type="button" class="edit-btn" (click)="edit(venue)">Modifier</button>
+              <button type="button" class="delete-btn" (click)="delete(venue.id)">Supprimer</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6">Aucune salle disponible</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+</div>
