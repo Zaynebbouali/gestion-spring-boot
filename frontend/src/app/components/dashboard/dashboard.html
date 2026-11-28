@@ -1,17 +1,48 @@
-<div class="stat-card">
-  <div class="stat-icon orange">E</div>
-  <div>
-    <p>Total Events</p>
-    <h2>{{ totalEvents }}</h2>
-    <span>Événements enregistrés</span>
-  </div>
-</div>
 
-<div class="stat-card">
-  <div class="stat-icon pink">S</div>
-  <div>
-    <p>Total Speakers</p>
-    <h2>{{ totalSpeakers }}</h2>
-    <span>Speakers enregistrés</span>
+<div class="dashboard">
+
+  <div class="welcome">
+    <h1>Dashboard</h1>
+    <p>Bienvenue dans votre espace de gestion des réservations.</p>
   </div>
+
+  <div class="statistics">
+
+    <div class="stat-card">
+      <div class="stat-icon blue">▤</div>
+      <div>
+        <p>Total Categories</p>
+        <h2>{{ totalCategories }}</h2>
+        <span>Catégories enregistrées</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon purple">▣</div>
+      <div>
+        <p>Total Venues</p>
+        <h2>{{ totalVenues }}</h2>
+        <span>Salles disponibles dans la base</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon green">♧</div>
+      <div>
+        <p>Total Capacity</p>
+        <h2>{{ totalCapacity }}</h2>
+        <span>Places cumulées</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="information">
+    <h3>Gestion de réservation</h3>
+    <p>
+      Cette application permet de gérer les catégories
+      et les salles utilisées pour l'organisation des événements.
+    </p>
+  </div>
+
 </div>
