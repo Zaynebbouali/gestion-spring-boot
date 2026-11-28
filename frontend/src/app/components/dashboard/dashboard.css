@@ -55,6 +55,16 @@
   color: #16a34a;
 }
 
+.orange {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+.pink {
+  background: #fce7f3;
+  color: #db2777;
+}
+
 .stat-card p {
   color: #64748b;
   font-size: 13px;
