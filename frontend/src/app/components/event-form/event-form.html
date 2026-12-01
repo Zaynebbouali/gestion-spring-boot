@@ -1,0 +1,83 @@
+
+<div class="event-form">
+  <h2>{{ editingId ? 'Modifier un événement' : 'Ajouter un événement' }}</h2>
+
+  <form (ngSubmit)="saveForm()">
+    <label>Titre</label>
+    <input
+      type="text"
+      name="title"
+      [(ngModel)]="event.title"
+      placeholder="Titre de l'événement"
+      required
+    >
+
+    <label>Description</label>
+    <textarea
+      name="description"
+      [(ngModel)]="event.description"
+      placeholder="Description"
+    ></textarea>
+
+    <label>Date de début</label>
+    <input
+      type="datetime-local"
+      name="startDate"
+      [(ngModel)]="event.startDate"
+      required
+    >
+
+    <label>Date de fin</label>
+    <input
+      type="datetime-local"
+      name="endDate"
+      [(ngModel)]="event.endDate"
+      required
+    >
+
+    <label>Capacité</label>
+    <input
+      type="number"
+      name="capacity"
+      [(ngModel)]="event.capacity"
+      min="1"
+      required
+    >
+
+    <label>ID du lieu (Venue)</label>
+    <input
+      type="number"
+      name="venueId"
+      [(ngModel)]="event.venue.id"
+      min="1"
+      required
+    >
+
+    <label>ID de la catégorie (facultatif)</label>
+    <input
+      type="number"
+      name="categoryId"
+      [(ngModel)]="event.category!.id"
+      min="1"
+    >
+
+    <p class="error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+    <div class="form-actions">
+      <button type="submit">
+        {{ editingId ? 'Modifier' : 'Ajouter' }}
+      </button>
+
+      <button
+        type="button"
+        class="cancel"
+        (click)="cancelForm()"
+        *ngIf="editingId"
+      >
+        Annuler
+      </button>
+    </div>
+  </form>
+</div>

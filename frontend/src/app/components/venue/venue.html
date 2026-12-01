@@ -8,6 +8,7 @@
 
 <div class="venue-container">
 
+  <!-- Formulaire d'ajout et modification -->
   <div class="form-card">
     <h3>{{ editingId ? 'Modifier une salle' : 'Ajouter une salle' }}</h3>
 
@@ -39,13 +40,18 @@
           name="capacity"
           [(ngModel)]="form.capacity"
           min="1"
+          step="1"
           required>
       </div>
 
       <div class="form-group">
         <label>Catégorie</label>
-        <select name="category" [(ngModel)]="form.category" [compareWith]="compareCategory">
+        <select
+          name="category"
+          [(ngModel)]="form.category"
+          [compareWith]="compareCategory">
           <option [ngValue]="null">Choisir une catégorie</option>
+
           @for (category of categories; track category.id) {
             <option [ngValue]="category">{{ category.name }}</option>
           }
@@ -62,7 +68,10 @@
         </button>
 
         @if (editingId) {
-          <button type="button" class="cancel-btn" (click)="resetForm()">
+          <button
+            type="button"
+            class="cancel-btn"
+            (click)="resetForm()">
             Annuler
           </button>
         }
@@ -70,6 +79,45 @@
     </form>
   </div>
 
+  <!-- Recherche des salles -->
+  <div class="form-card search-card">
+    <h3>Rechercher une salle</h3>
+
+    <div class="form-group">
+      <label>Ville</label>
+      <input
+        type="text"
+        name="searchCity"
+        [(ngModel)]="searchCity"
+        placeholder="Ex : Tunis">
+    </div>
+
+    <div class="form-group">
+      <label>Capacité minimale</label>
+      <input
+        type="number"
+        name="searchCapacity"
+        [(ngModel)]="searchCapacity"
+        min="1"
+        step="1"
+        placeholder="Ex : 100">
+    </div>
+
+    <div class="form-actions">
+      <button type="button" (click)="searchVenues()">
+        Rechercher
+      </button>
+
+      <button
+        type="button"
+        class="cancel-btn"
+        (click)="resetSearch()">
+        Réinitialiser
+      </button>
+    </div>
+  </div>
+
+  <!-- Tableau des salles -->
   <div class="table-card">
     <h3>Liste des salles</h3>
 
@@ -89,13 +137,25 @@
         @for (venue of venues; track venue.id) {
           <tr>
             <td>{{ venue.id }}</td>
-            <td>{{ venue.name }}</td>
+            <td>{{ venue.name | uppercase }}</td>
+            <td>{{ venue.capacity | venueCapacity }}</td>
             <td>{{ venue.city }}</td>
-            <td>{{ venue.capacity }}</td>
             <td>{{ venue.category?.name || 'Non définie' }}</td>
+
             <td>
-              <button type="button" class="edit-btn" (click)="edit(venue)">Modifier</button>
-              <button type="button" class="delete-btn" (click)="delete(venue.id)">Supprimer</button>
+              <button
+                type="button"
+                class="edit-btn"
+                (click)="edit(venue)">
+                Modifier
+              </button>
+
+              <button
+                type="button"
+                class="delete-btn"
+                (click)="delete(venue.id)">
+                Supprimer
+              </button>
             </td>
           </tr>
         } @empty {

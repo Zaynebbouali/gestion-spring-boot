@@ -1,6 +1,12 @@
 
 import { Component, OnInit } from '@angular/core';
-import { Router, RouterOutlet, RouterLink, RouterLinkActive, NavigationEnd } from '@angular/router';
+import {
+  Router,
+  RouterOutlet,
+  RouterLink,
+  RouterLinkActive,
+  NavigationEnd
+} from '@angular/router';
 import { filter } from 'rxjs/operators';
 
 @Component({
@@ -14,21 +20,28 @@ export class App implements OnInit {
 
   isLoggedIn = false;
 
-  constructor(private router: Router) { }
+  constructor(private router: Router) {}
 
   ngOnInit(): void {
-    this.isLoggedIn = sessionStorage.getItem('isAdminLoggedIn') === 'true';
+
+    this.isLoggedIn =
+      sessionStorage.getItem('isAdminLoggedIn') === 'true';
 
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe(() => {
-        this.isLoggedIn = sessionStorage.getItem('isAdminLoggedIn') === 'true';
+        this.isLoggedIn =
+          sessionStorage.getItem('isAdminLoggedIn') === 'true';
       });
   }
 
   logout(): void {
+
     sessionStorage.removeItem('isAdminLoggedIn');
+
     this.isLoggedIn = false;
+
     this.router.navigate(['/login']);
   }
+
 }

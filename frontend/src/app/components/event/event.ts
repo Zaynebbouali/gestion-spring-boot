@@ -1,7 +1,6 @@
 
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { EventService, EventItem } from '../../services/event';
 import { EventActionsComponent } from './event-actions';
 import { EventTitlePipe } from './event-title.pipe';
@@ -19,6 +18,7 @@ import { EventTitlePipe } from './event-title.pipe';
   styleUrl: './event.css'
 })
 export class EventComponent implements OnInit {
+
 
   events: EventItem[] = [];
 
@@ -68,19 +68,19 @@ export class EventComponent implements OnInit {
       return;
     }
 
-    if (new Date(this.event.endDate) <= new Date(this.event.startDate)) {
+    if (new Date(event.endDate) <= new Date(event.startDate)) {
       this.errorMessage = 'La date de fin doit être après la date de début.';
       return;
     }
 
     const eventToSave: EventItem = {
-      ...this.event,
-      startDate: this.event.startDate.length === 16
-        ? this.event.startDate + ':00'
-        : this.event.startDate,
-      endDate: this.event.endDate.length === 16
-        ? this.event.endDate + ':00'
-        : this.event.endDate
+      ...event,
+      startDate: event.startDate.length === 16
+        ? event.startDate + ':00'
+        : event.startDate,
+      endDate: event.endDate.length === 16
+        ? event.endDate + ':00'
+        : event.endDate
     };
 
     if (this.editingId !== null) {
@@ -121,6 +121,7 @@ export class EventComponent implements OnInit {
     };
 
     this.editingId = event.id ?? null;
+    this.errorMessage = '';
   }
 
   deleteEvent(id: number | undefined): void {
@@ -154,6 +155,7 @@ export class EventComponent implements OnInit {
     };
 
     this.editingId = null;
+    this.errorMessage = '';
     this.errorMessage = '';
   }
 }
