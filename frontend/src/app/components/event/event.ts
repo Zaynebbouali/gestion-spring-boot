@@ -3,15 +3,23 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { EventService, EventItem } from '../../services/event';
+import { EventActionsComponent } from './event-actions';
+import { EventTitlePipe } from './event-title.pipe';
 
 @Component({
   selector: 'app-event',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    EventActionsComponent,
+    EventTitlePipe
+  ],
   templateUrl: './event.html',
   styleUrl: './event.css'
 })
 export class EventComponent implements OnInit {
+
   events: EventItem[] = [];
 
   event: EventItem = {
@@ -37,6 +45,7 @@ export class EventComponent implements OnInit {
     this.eventService.getEvents().subscribe({
       next: (data) => {
         this.events = data;
+        this.errorMessage = '';
       },
       error: () => {
         this.errorMessage = 'Impossible de charger les événements.';
@@ -45,10 +54,11 @@ export class EventComponent implements OnInit {
   }
 
   saveEvent(): void {
+
     this.errorMessage = '';
 
     if (
-      !this.event.title ||
+      !this.event.title.trim() ||
       !this.event.startDate ||
       !this.event.endDate ||
       this.event.capacity <= 0 ||
@@ -74,6 +84,7 @@ export class EventComponent implements OnInit {
     };
 
     if (this.editingId !== null) {
+
       this.eventService.updateEvent(this.editingId, eventToSave).subscribe({
         next: () => {
           this.loadEvents();
@@ -83,7 +94,9 @@ export class EventComponent implements OnInit {
           this.errorMessage = 'Erreur lors de la modification.';
         }
       });
+
     } else {
+
       this.eventService.addEvent(eventToSave).subscribe({
         next: () => {
           this.loadEvents();
@@ -93,10 +106,12 @@ export class EventComponent implements OnInit {
           this.errorMessage = 'Erreur lors de l’ajout. Vérifiez les données.';
         }
       });
+
     }
   }
 
   editEvent(event: EventItem): void {
+
     this.event = {
       ...event,
       startDate: event.startDate.substring(0, 16),
@@ -109,19 +124,25 @@ export class EventComponent implements OnInit {
   }
 
   deleteEvent(id: number | undefined): void {
-    if (id === undefined) return;
+
+    if (id === undefined) {
+      return;
+    }
 
     if (confirm('Voulez-vous vraiment supprimer cet événement ?')) {
+
       this.eventService.deleteEvent(id).subscribe({
         next: () => this.loadEvents(),
         error: () => {
           this.errorMessage = 'Erreur lors de la suppression.';
         }
       });
+
     }
   }
 
   resetForm(): void {
+
     this.event = {
       title: '',
       description: '',
@@ -133,5 +154,6 @@ export class EventComponent implements OnInit {
     };
 
     this.editingId = null;
+    this.errorMessage = '';
   }
 }
