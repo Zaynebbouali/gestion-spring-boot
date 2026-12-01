@@ -1,16 +1,26 @@
 
 import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+
 import { Venue } from '../../models/venue';
 import { Category } from '../../models/category';
+
 import { VenueService } from '../../services/venue';
 import { CategoryService } from '../../services/category';
 
+import { VenueCapacityPipe } from './venue-capacity.pipe';
+
 @Component({
   selector: 'app-venue',
-  imports: [FormsModule],
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    VenueCapacityPipe
+  ],
   templateUrl: './venue.html',
-  styleUrl: './venue.css',
+  styleUrl: './venue.css'
 })
 export class VenueComponent implements OnInit {
 
@@ -27,6 +37,9 @@ export class VenueComponent implements OnInit {
   editingId: number | null = null;
   errorMessage = '';
 
+  // Salle sélectionnée
+  selectedVenue: Venue | null = null;
+
   // Recherche
   searchCity = '';
   searchCapacity: number | null = null;
@@ -36,20 +49,31 @@ export class VenueComponent implements OnInit {
     private categoryService: CategoryService
   ) {}
 
+  // Initialisation
   ngOnInit(): void {
     this.loadVenues();
 
     this.categoryService.getAll().subscribe({
-      next: (data) => this.categories = data,
-      error: () => this.errorMessage = 'Erreur lors du chargement des catégories'
+      next: (data) => {
+        this.categories = data;
+      },
+      error: () => {
+        this.errorMessage =
+          'Erreur lors du chargement des catégories';
+      }
     });
   }
 
   // Charger les salles
   loadVenues(): void {
     this.venueService.getAll().subscribe({
-      next: (data) => this.venues = data,
-      error: () => this.errorMessage = 'Erreur lors du chargement des salles'
+      next: (data) => {
+        this.venues = data;
+      },
+      error: () => {
+        this.errorMessage =
+          'Erreur lors du chargement des salles';
+      }
     });
   }
 
@@ -57,12 +81,14 @@ export class VenueComponent implements OnInit {
   save(): void {
 
     if (!this.form.name || !this.form.name.trim()) {
-      this.errorMessage = 'Le nom de la salle est obligatoire';
+      this.errorMessage =
+        'Le nom de la salle est obligatoire';
       return;
     }
 
     if (!this.form.city || !this.form.city.trim()) {
-      this.errorMessage = 'La ville est obligatoire';
+      this.errorMessage =
+        'La ville est obligatoire';
       return;
     }
 
@@ -72,12 +98,14 @@ export class VenueComponent implements OnInit {
       !Number.isInteger(Number(this.form.capacity)) ||
       Number(this.form.capacity) <= 0
     ) {
-      this.errorMessage = 'La capacité doit être un nombre entier supérieur à 0';
+      this.errorMessage =
+        'La capacité doit être un nombre entier supérieur à 0';
       return;
     }
 
     if (!this.form.category) {
-      this.errorMessage = 'Veuillez sélectionner une catégorie';
+      this.errorMessage =
+        'Veuillez sélectionner une catégorie';
       return;
     }
 
@@ -93,7 +121,8 @@ export class VenueComponent implements OnInit {
         this.loadVenues();
       },
       error: () => {
-        this.errorMessage = "Erreur lors de l'enregistrement";
+        this.errorMessage =
+          "Erreur lors de l'enregistrement";
       }
     });
   }
@@ -112,8 +141,13 @@ export class VenueComponent implements OnInit {
     }
 
     this.venueService.delete(id).subscribe({
-      next: () => this.loadVenues(),
-      error: () => this.errorMessage = 'Erreur lors de la suppression'
+      next: () => {
+        this.loadVenues();
+      },
+      error: () => {
+        this.errorMessage =
+          'Erreur lors de la suppression';
+      }
     });
   }
 
@@ -148,7 +182,8 @@ export class VenueComponent implements OnInit {
         this.errorMessage = '';
       },
       error: () => {
-        this.errorMessage = 'Erreur lors de la recherche des salles';
+        this.errorMessage =
+          'Erreur lors de la recherche des salles';
       }
     });
   }
@@ -158,5 +193,11 @@ export class VenueComponent implements OnInit {
     this.searchCity = '';
     this.searchCapacity = null;
     this.loadVenues();
+  }
+
+  // Recevoir la salle sélectionnée depuis VenueItemComponent
+  onVenueSelected(venue: Venue): void {
+    this.selectedVenue = venue;
+    console.log('Salle sélectionnée :', venue);
   }
 }
