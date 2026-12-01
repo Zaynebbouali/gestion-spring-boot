@@ -158,21 +158,11 @@
           <td>{{ item.venue.id }}</td>
 
           <td>
-            <button
-              type="button"
-              class="edit"
-              (click)="editEvent(item)"
-            >
-              Modifier
-            </button>
-
-            <button
-              type="button"
-              class="delete"
-              (click)="deleteEvent(item.id)"
-            >
-              Supprimer
-            </button>
+            <app-event-actions
+              [event]="item"
+              (edit)="editEvent($event)"
+              (delete)="deleteEvent($event)">
+            </app-event-actions>
           </td>
 
         </tr>
@@ -185,5 +175,6 @@
     </table>
 
   </div>
+
 
 </div>
