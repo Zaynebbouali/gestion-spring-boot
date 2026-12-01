@@ -1,7 +1,6 @@
 
 <div class="event-page">
 
-
   <div class="page-header">
     <h1>Gestion des événements</h1>
     <p>Ajouter, modifier et supprimer les événements</p>
@@ -76,27 +75,41 @@
         La capacité doit être supérieure à zéro.
       </p>
 
-      <label>ID du lieu (Venue)</label>
-      <input
-        type="number"
+      <label>Lieu (Venue)</label>
+      <select
         name="venueId"
-        [(ngModel)]="event.venue.id"
+        [(ngModel)]="selectedVenueId"
         #venueInput="ngModel"
-        min="1"
-        required
-      >
+        required>
+
+        <option [ngValue]="null" disabled>
+          -- Choisir un lieu --
+        </option>
+
+        <option *ngFor="let venue of venues" [ngValue]="venue.id">
+          {{ venue.name }} - {{ venue.city }} ({{ venue.capacity }} places)
+        </option>
+
+      </select>
 
       <p class="error" *ngIf="venueInput.invalid && venueInput.touched">
-        Veuillez saisir un ID de lieu valide.
+        Veuillez choisir un lieu.
       </p>
 
-      <label>ID de la catégorie (facultatif)</label>
-      <input
-        type="number"
+      <label>Catégorie (facultatif)</label>
+      <select
         name="categoryId"
-        [(ngModel)]="event.category!.id"
-        min="1"
-      >
+        [(ngModel)]="selectedCategoryId">
+
+        <option [ngValue]="null">
+          -- Choisir une catégorie --
+        </option>
+
+        <option *ngFor="let category of categories" [ngValue]="category.id">
+          {{ category.name }}
+        </option>
+
+      </select>
 
       <p class="error" *ngIf="errorMessage">
         {{ errorMessage }}
@@ -155,7 +168,7 @@
 
           <td>{{ item.capacity }}</td>
 
-          <td>{{ item.venue.id }}</td>
+          <td>{{ item.venue?.name || item.venue?.id }}</td>
 
           <td>
             <app-event-actions
@@ -175,6 +188,5 @@
     </table>
 
   </div>
-
 
 </div>

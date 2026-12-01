@@ -2,7 +2,7 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { EventItem } from '../../services/event';
+import { EventItem } from '../../models/event';
 
 @Component({
   selector: 'app-event-form',

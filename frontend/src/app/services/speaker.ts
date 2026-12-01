@@ -2,13 +2,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { Speaker } from '../models/speaker';
 
-export interface Speaker {
-  id?: number;
-  name: string;
-  email: string;
-  bio: string;
-}
 
 @Injectable({
   providedIn: 'root'

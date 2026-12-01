@@ -2,9 +2,10 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Speaker, SpeakerService } from '../../services/speaker';
+import { SpeakerService } from '../../services/speaker';
 import { SpeakerActionsComponent } from './speaker-actions';
 import { TruncatePipe } from './truncate.pipe';
+import { Speaker } from '../../models/speaker';
 
 @Component({
   selector: 'app-speaker',
