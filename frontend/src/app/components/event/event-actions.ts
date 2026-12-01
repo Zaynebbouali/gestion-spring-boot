@@ -1,6 +1,6 @@
 
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { EventItem } from '../../services/event';
+import { EventItem } from '../../models/event';
 
 @Component({
   selector: 'app-event-actions',

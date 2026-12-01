@@ -1,6 +1,6 @@
 
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { Speaker } from '../../services/speaker';
+import { Speaker } from '../../models/speaker';
 
 @Component({
   selector: 'app-speaker-actions',
