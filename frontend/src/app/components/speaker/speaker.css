@@ -115,3 +115,22 @@ td {
   padding: 25px;
   color: #999;
 }
+
+/* Edit mode */
+.editing-mode {
+  border: 2px solid #d6a56c;
+}
+
+/* Validation messages */
+.error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+/* Disabled buttons */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+

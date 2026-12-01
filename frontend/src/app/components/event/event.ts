@@ -2,16 +2,23 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { EventService, EventItem } from '../../services/event';
-import { EventFormComponent } from '../event-form/event-form';
+import { EventActionsComponent } from './event-actions';
+import { EventTitlePipe } from './event-title.pipe';
 
 @Component({
   selector: 'app-event',
   standalone: true,
-  imports: [CommonModule, EventFormComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    EventActionsComponent,
+    EventTitlePipe
+  ],
   templateUrl: './event.html',
   styleUrl: './event.css'
 })
 export class EventComponent implements OnInit {
+
 
   events: EventItem[] = [];
 
@@ -38,6 +45,7 @@ export class EventComponent implements OnInit {
     this.eventService.getEvents().subscribe({
       next: (data) => {
         this.events = data;
+        this.errorMessage = '';
       },
       error: () => {
         this.errorMessage = 'Impossible de charger les événements.';
@@ -45,18 +53,16 @@ export class EventComponent implements OnInit {
     });
   }
 
-  saveEvent(event: EventItem): void {
+  saveEvent(): void {
+
     this.errorMessage = '';
 
     if (
-      !event.title ||
-      !event.title.trim() ||
-      !event.startDate ||
-      !event.endDate ||
-      !Number.isInteger(Number(event.capacity)) ||
-      event.capacity <= 0 ||
-      !event.venue ||
-      event.venue.id <= 0
+      !this.event.title.trim() ||
+      !this.event.startDate ||
+      !this.event.endDate ||
+      this.event.capacity <= 0 ||
+      this.event.venue.id <= 0
     ) {
       this.errorMessage = 'Veuillez remplir les champs obligatoires.';
       return;
@@ -78,6 +84,7 @@ export class EventComponent implements OnInit {
     };
 
     if (this.editingId !== null) {
+
       this.eventService.updateEvent(this.editingId, eventToSave).subscribe({
         next: () => {
           this.loadEvents();
@@ -87,7 +94,9 @@ export class EventComponent implements OnInit {
           this.errorMessage = 'Erreur lors de la modification.';
         }
       });
+
     } else {
+
       this.eventService.addEvent(eventToSave).subscribe({
         next: () => {
           this.loadEvents();
@@ -97,10 +106,12 @@ export class EventComponent implements OnInit {
           this.errorMessage = 'Erreur lors de l’ajout. Vérifiez les données.';
         }
       });
+
     }
   }
 
   editEvent(event: EventItem): void {
+
     this.event = {
       ...event,
       startDate: event.startDate.substring(0, 16),
@@ -114,19 +125,25 @@ export class EventComponent implements OnInit {
   }
 
   deleteEvent(id: number | undefined): void {
-    if (id === undefined) return;
+
+    if (id === undefined) {
+      return;
+    }
 
     if (confirm('Voulez-vous vraiment supprimer cet événement ?')) {
+
       this.eventService.deleteEvent(id).subscribe({
         next: () => this.loadEvents(),
         error: () => {
           this.errorMessage = 'Erreur lors de la suppression.';
         }
       });
+
     }
   }
 
   resetForm(): void {
+
     this.event = {
       title: '',
       description: '',
@@ -138,6 +155,7 @@ export class EventComponent implements OnInit {
     };
 
     this.editingId = null;
+    this.errorMessage = '';
     this.errorMessage = '';
   }
 }

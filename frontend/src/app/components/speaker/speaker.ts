@@ -3,11 +3,18 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Speaker, SpeakerService } from '../../services/speaker';
+import { SpeakerActionsComponent } from './speaker-actions';
+import { TruncatePipe } from './truncate.pipe';
 
 @Component({
   selector: 'app-speaker',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    SpeakerActionsComponent,
+    TruncatePipe
+  ],
   templateUrl: './speaker.html',
   styleUrl: './speaker.css'
 })
@@ -42,12 +49,14 @@ export class SpeakerComponent implements OnInit {
   }
 
   saveSpeaker(): void {
+
     if (!this.speaker.name.trim() || !this.speaker.email.trim()) {
       alert('Veuillez remplir le nom et l email');
       return;
     }
 
     if (this.editing) {
+
       this.speakerService.updateSpeaker(this.editingId, this.speaker)
         .subscribe({
           next: () => {
@@ -57,7 +66,9 @@ export class SpeakerComponent implements OnInit {
           },
           error: () => alert('Erreur lors de la modification')
         });
+
     } else {
+
       this.speakerService.addSpeaker(this.speaker).subscribe({
         next: () => {
           alert('Speaker ajouté avec succès');
@@ -66,10 +77,12 @@ export class SpeakerComponent implements OnInit {
         },
         error: () => alert('Erreur lors de l ajout')
       });
+
     }
   }
 
   editSpeaker(item: Speaker): void {
+
     this.speaker = {
       name: item.name,
       email: item.email,
@@ -81,7 +94,9 @@ export class SpeakerComponent implements OnInit {
   }
 
   deleteSpeaker(id: number): void {
+
     if (confirm('Voulez-vous supprimer ce speaker ?')) {
+
       this.speakerService.deleteSpeaker(id).subscribe({
         next: () => {
           alert('Speaker supprimé');
@@ -89,10 +104,12 @@ export class SpeakerComponent implements OnInit {
         },
         error: () => alert('Impossible de supprimer ce speaker')
       });
+
     }
   }
 
   resetForm(): void {
+
     this.speaker = {
       name: '',
       email: '',

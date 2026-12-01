@@ -1,21 +1,134 @@
 
 <div class="event-page">
 
+
   <div class="page-header">
     <h1>Gestion des événements</h1>
     <p>Ajouter, modifier et supprimer les événements</p>
   </div>
 
-  <!-- Communication avec le composant enfant -->
-  <app-event-form
-    [event]="event"
-    [editingId]="editingId"
-    [errorMessage]="errorMessage"
-    (save)="saveEvent($event)"
-    (cancel)="resetForm()">
-  </app-event-form>
+  <div
+    class="event-form"
+    [ngClass]="{'editing-mode': editingId !== null}">
+
+    <h2>{{ editingId !== null ? 'Modifier un événement' : 'Ajouter un événement' }}</h2>
+
+    <form #eventForm="ngForm" (ngSubmit)="saveEvent()">
+
+      <label>Titre</label>
+      <input
+        type="text"
+        name="title"
+        [(ngModel)]="event.title"
+        #titleInput="ngModel"
+        placeholder="Titre de l'événement"
+        required
+      >
+
+      <p class="error" *ngIf="titleInput.invalid && titleInput.touched">
+        Le titre est obligatoire.
+      </p>
+
+      <label>Description</label>
+      <textarea
+        name="description"
+        [(ngModel)]="event.description"
+        placeholder="Description">
+      </textarea>
+
+      <label>Date de début</label>
+      <input
+        type="datetime-local"
+        name="startDate"
+        [(ngModel)]="event.startDate"
+        #startInput="ngModel"
+        required
+      >
+
+      <p class="error" *ngIf="startInput.invalid && startInput.touched">
+        La date de début est obligatoire.
+      </p>
+
+      <label>Date de fin</label>
+      <input
+        type="datetime-local"
+        name="endDate"
+        [(ngModel)]="event.endDate"
+        #endInput="ngModel"
+        required
+      >
+
+      <p class="error" *ngIf="endInput.invalid && endInput.touched">
+        La date de fin est obligatoire.
+      </p>
+
+      <label>Capacité</label>
+      <input
+        type="number"
+        name="capacity"
+        [(ngModel)]="event.capacity"
+        #capacityInput="ngModel"
+        min="1"
+        required
+      >
+
+      <p class="error" *ngIf="capacityInput.invalid && capacityInput.touched">
+        La capacité doit être supérieure à zéro.
+      </p>
+
+      <label>ID du lieu (Venue)</label>
+      <input
+        type="number"
+        name="venueId"
+        [(ngModel)]="event.venue.id"
+        #venueInput="ngModel"
+        min="1"
+        required
+      >
+
+      <p class="error" *ngIf="venueInput.invalid && venueInput.touched">
+        Veuillez saisir un ID de lieu valide.
+      </p>
+
+      <label>ID de la catégorie (facultatif)</label>
+      <input
+        type="number"
+        name="categoryId"
+        [(ngModel)]="event.category!.id"
+        min="1"
+      >
+
+      <p class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+
+      <div class="form-actions">
+
+        <button
+          type="submit"
+          [disabled]="eventForm.invalid">
+
+          {{ editingId !== null ? 'Modifier' : 'Ajouter' }}
+
+        </button>
+
+        <button
+          type="button"
+          class="cancel"
+          (click)="resetForm()"
+          *ngIf="editingId !== null">
+
+          Annuler
+
+        </button>
+
+      </div>
+
+    </form>
+  </div>
 
   <div class="event-list">
+
     <h2>Liste des événements</h2>
 
     <table>
@@ -31,35 +144,37 @@
       </thead>
 
       <tbody>
+
         <tr *ngFor="let item of events">
-          <td>{{ item.title }}</td>
+
+          <td>{{ item.title | eventTitle:35 }}</td>
+
           <td>{{ item.startDate | date:'short' }}</td>
+
           <td>{{ item.endDate | date:'short' }}</td>
+
           <td>{{ item.capacity }}</td>
+
           <td>{{ item.venue.id }}</td>
 
           <td>
-            <button
-              type="button"
-              class="edit"
-              (click)="editEvent(item)">
-              Modifier
-            </button>
-
-            <button
-              type="button"
-              class="delete"
-              (click)="deleteEvent(item.id)">
-              Supprimer
-            </button>
+            <app-event-actions
+              [event]="item"
+              (edit)="editEvent($event)"
+              (delete)="deleteEvent($event)">
+            </app-event-actions>
           </td>
+
         </tr>
 
         <tr *ngIf="events.length === 0">
           <td colspan="6">Aucun événement disponible</td>
         </tr>
+
       </tbody>
     </table>
+
   </div>
+
 
 </div>
