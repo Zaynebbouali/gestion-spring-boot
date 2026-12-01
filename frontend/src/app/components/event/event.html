@@ -1,92 +1,19 @@
 
 <div class="event-page">
+
   <div class="page-header">
     <h1>Gestion des événements</h1>
     <p>Ajouter, modifier et supprimer les événements</p>
   </div>
 
-  <div class="event-form">
-    <h2>{{ editingId ? 'Modifier un événement' : 'Ajouter un événement' }}</h2>
-
-    <form (ngSubmit)="saveEvent()">
-      <label>Titre</label>
-      <input
-        type="text"
-        name="title"
-        [(ngModel)]="event.title"
-        placeholder="Titre de l'événement"
-        required
-      >
-
-      <label>Description</label>
-      <textarea
-        name="description"
-        [(ngModel)]="event.description"
-        placeholder="Description"
-      ></textarea>
-
-      <label>Date de début</label>
-      <input
-        type="datetime-local"
-        name="startDate"
-        [(ngModel)]="event.startDate"
-        required
-      >
-
-      <label>Date de fin</label>
-      <input
-        type="datetime-local"
-        name="endDate"
-        [(ngModel)]="event.endDate"
-        required
-      >
-
-      <label>Capacité</label>
-      <input
-        type="number"
-        name="capacity"
-        [(ngModel)]="event.capacity"
-        min="1"
-        required
-      >
-
-      <label>ID du lieu (Venue)</label>
-      <input
-        type="number"
-        name="venueId"
-        [(ngModel)]="event.venue.id"
-        min="1"
-        required
-      >
-
-      <label>ID de la catégorie (facultatif)</label>
-      <input
-        type="number"
-        name="categoryId"
-        [(ngModel)]="event.category!.id"
-        min="1"
-      >
-
-      <p class="error" *ngIf="errorMessage">
-        {{ errorMessage }}
-      </p>
-
-      <div class="form-actions">
-        <button type="submit">
-          {{ editingId ? 'Modifier' : 'Ajouter' }}
-        </button>
-
-        <button
-          type="button"
-          class="cancel"
-          (click)="resetForm()"
-          *ngIf="editingId"
-        >
-          Annuler
-        </button>
-      </div>
-    </form>
-  </div>
+  <!-- Communication avec le composant enfant -->
+  <app-event-form
+    [event]="event"
+    [editingId]="editingId"
+    [errorMessage]="errorMessage"
+    (save)="saveEvent($event)"
+    (cancel)="resetForm()">
+  </app-event-form>
 
   <div class="event-list">
     <h2>Liste des événements</h2>
@@ -115,16 +42,14 @@
             <button
               type="button"
               class="edit"
-              (click)="editEvent(item)"
-            >
+              (click)="editEvent(item)">
               Modifier
             </button>
 
             <button
               type="button"
               class="delete"
-              (click)="deleteEvent(item.id)"
-            >
+              (click)="deleteEvent(item.id)">
               Supprimer
             </button>
           </td>
@@ -136,4 +61,5 @@
       </tbody>
     </table>
   </div>
+
 </div>
