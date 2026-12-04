@@ -1,3 +1,4 @@
+
 <div class="category-page">
 
   <div class="page-header">
@@ -11,14 +12,17 @@
     </div>
   </div>
 
-  <div class="success-message" *ngIf="successMessage">
+  <div
+    [ngClass]="successMessage ? 'success-message' : ''"
+    *ngIf="successMessage">
     {{ successMessage }}
   </div>
 
-  <div class="error-message" *ngIf="errorMessage">
+  <div
+    [ngClass]="errorMessage ? 'error-message' : ''"
+    *ngIf="errorMessage">
     {{ errorMessage }}
   </div>
-
 
   <div class="form-card">
 
@@ -30,35 +34,59 @@
 
       <div class="form-group">
         <label>Nom de la catégorie</label>
-        <input type="text" formControlName="name" placeholder="Exemple : Informatique" />
-        <small class="validation-error"
-          *ngIf="categoryForm.get('name')?.touched && categoryForm.get('name')?.invalid">Le nom est obligatoire et doit
-          contenir au moins 2 caractères.</small>
+
+        <input
+          type="text"
+          formControlName="name"
+          placeholder="Exemple : Informatique" />
+
+        <small
+          class="validation-error"
+          *ngIf="categoryForm.get('name')?.touched && categoryForm.get('name')?.invalid">
+          Le nom est obligatoire et doit contenir au moins 2 caractères.
+        </small>
       </div>
 
       <div class="form-group">
         <label>Description</label>
-        <textarea formControlName="description" rows="3" placeholder="Description de la catégorie"></textarea>
-        <small class="validation-error"
-          *ngIf="categoryForm.get('description')?.touched && categoryForm.get('description')?.invalid">La description
-          est obligatoire.</small>
-      </div>
-      <div class="form-actions">
-        <button type="submit" class="btn-primary"> {{ editingId ? 'Modifier' : 'Ajouter' }}</button>
-        <button type="button" class="btn-secondary" (click)="resetForm()"> Annuler </button>
-      </div>
-    </form>
 
+        <textarea
+          formControlName="description"
+          rows="3"
+          placeholder="Description de la catégorie">
+        </textarea>
+
+        <small
+          class="validation-error"
+          *ngIf="categoryForm.get('description')?.touched && categoryForm.get('description')?.invalid">
+          La description est obligatoire.
+        </small>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">
+          {{ editingId ? 'Modifier' : 'Ajouter' }}
+        </button>
+
+        <button type="button" class="btn-secondary" (click)="resetForm()">
+          Annuler
+        </button>
+      </div>
+
+    </form>
   </div>
 
   <!-- Tableau -->
   <div class="table-card">
+
     <div class="table-header">
       <h2>Liste des catégories</h2>
       <span>{{ categories.length }} résultats</span>
     </div>
+
     <div class="table-responsive">
       <table>
+
         <thead>
           <tr>
             <th>ID</th>
@@ -69,16 +97,25 @@
         </thead>
 
         <tbody>
+
           <tr *ngFor="let category of categories">
             <td>#{{ category.id }}</td>
+
             <td>
               <strong>{{ category.name }}</strong>
             </td>
+
             <td>{{ category.description }}</td>
+
             <td>
               <div class="actions">
-                <button class="btn-edit" (click)="edit(category)"> Modifier </button>
-                <button class="btn-delete" (click)="delete(category.id)">Supprimer </button>
+                <button class="btn-edit" (click)="edit(category)">
+                  Modifier
+                </button>
+
+                <button class="btn-delete" (click)="delete(category.id)">
+                  Supprimer
+                </button>
               </div>
             </td>
           </tr>
@@ -90,11 +127,8 @@
           </tr>
 
         </tbody>
-
       </table>
-
     </div>
-
   </div>
 
 </div>
