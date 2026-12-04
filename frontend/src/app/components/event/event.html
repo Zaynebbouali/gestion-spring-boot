@@ -1,141 +1,72 @@
-
 <div class="event-page">
-
   <div class="page-header">
     <h1>Gestion des événements</h1>
     <p>Ajouter, modifier et supprimer les événements</p>
   </div>
-
-  <div
-    class="event-form"
-    [ngClass]="{'editing-mode': editingId !== null}">
-
+  <div class="event-form" [ngClass]="{'editing-mode': editingId !== null}">
     <h2>{{ editingId !== null ? 'Modifier un événement' : 'Ajouter un événement' }}</h2>
-
     <form #eventForm="ngForm" (ngSubmit)="saveEvent()">
-
       <label>Titre</label>
-      <input
-        type="text"
-        name="title"
-        [(ngModel)]="event.title"
-        #titleInput="ngModel"
-        placeholder="Titre de l'événement"
-        required
-      >
-
-      <p class="error" *ngIf="titleInput.invalid && titleInput.touched">
-        Le titre est obligatoire.
-      </p>
+      <input type="text" name="title" [(ngModel)]="event.title" #titleInput="ngModel" placeholder="Titre de l'événement"
+        required>
+      <p class="error" *ngIf="titleInput.invalid && titleInput.touched">Le titre est obligatoire. </p>
 
       <label>Description</label>
-      <textarea
-        name="description"
-        [(ngModel)]="event.description"
-        placeholder="Description">
-      </textarea>
+      <textareaname="description" [(ngModel)]="event.description" placeholder="Description"> </textarea>
+        <label>Date de début</label>
+        <input type="datetime-local" name="startDate" [(ngModel)]="event.startDate" #startInput="ngModel" required>
 
-      <label>Date de début</label>
-      <input
-        type="datetime-local"
-        name="startDate"
-        [(ngModel)]="event.startDate"
-        #startInput="ngModel"
-        required
-      >
+        <p class="error" *ngIf="startInput.invalid && startInput.touched"> La date de début est obligatoire. </p>
 
-      <p class="error" *ngIf="startInput.invalid && startInput.touched">
-        La date de début est obligatoire.
-      </p>
+        <label>Date de fin</label>
+        <input type="datetime-local" name="endDate" [(ngModel)]="event.endDate" #endInput="ngModel" required>
 
-      <label>Date de fin</label>
-      <input
-        type="datetime-local"
-        name="endDate"
-        [(ngModel)]="event.endDate"
-        #endInput="ngModel"
-        required
-      >
+        <p class="error" *ngIf="endInput.invalid && endInput.touched"> La date de fin est obligatoire.</p>
 
-      <p class="error" *ngIf="endInput.invalid && endInput.touched">
-        La date de fin est obligatoire.
-      </p>
+        <label>Capacité</label>
+        <input type="number" name="capacity" [(ngModel)]="event.capacity" #capacityInput="ngModel" min="1" required>
 
-      <label>Capacité</label>
-      <input
-        type="number"
-        name="capacity"
-        [(ngModel)]="event.capacity"
-        #capacityInput="ngModel"
-        min="1"
-        required
-      >
+        <p class="error" *ngIf="capacityInput.invalid && capacityInput.touched">
+          La capacité doit être supérieure à zéro.
+        </p>
 
-      <p class="error" *ngIf="capacityInput.invalid && capacityInput.touched">
-        La capacité doit être supérieure à zéro.
-      </p>
+        <label>Lieu (Venue)</label>
+        <select name="venueId" [(ngModel)]="selectedVenueId" #venueInput="ngModel" required>
 
-      <label>Lieu (Venue)</label>
-      <select
-        name="venueId"
-        [(ngModel)]="selectedVenueId"
-        #venueInput="ngModel"
-        required>
+          <option [ngValue]="null" disabled> Choisir un lieu </option>
 
-        <option [ngValue]="null" disabled>
-          -- Choisir un lieu --
-        </option>
+          <option *ngFor="let venue of venues" [ngValue]="venue.id">
+            {{ venue.name }} - {{ venue.city }} ({{ venue.capacity }} places)
+          </option>
 
-        <option *ngFor="let venue of venues" [ngValue]="venue.id">
-          {{ venue.name }} - {{ venue.city }} ({{ venue.capacity }} places)
-        </option>
+        </select>
 
-      </select>
+        <p class="error" *ngIf="venueInput.invalid && venueInput.touched">
+          Veuillez choisir un lieu.
+        </p>
 
-      <p class="error" *ngIf="venueInput.invalid && venueInput.touched">
-        Veuillez choisir un lieu.
-      </p>
+        <label>Catégorie (facultatif)</label>
+        <select name="categoryId" [(ngModel)]="selectedCategoryId">
 
-      <label>Catégorie (facultatif)</label>
-      <select
-        name="categoryId"
-        [(ngModel)]="selectedCategoryId">
+          <option [ngValue]="null"> Choisir une catégorie </option>
 
-        <option [ngValue]="null">
-          -- Choisir une catégorie --
-        </option>
+          <option *ngFor="let category of categories" [ngValue]="category.id">
+            {{ category.name }}
+          </option>
 
-        <option *ngFor="let category of categories" [ngValue]="category.id">
-          {{ category.name }}
-        </option>
+        </select>
 
-      </select>
+        <p class="error" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </p>
 
-      <p class="error" *ngIf="errorMessage">
-        {{ errorMessage }}
-      </p>
+        <div class="form-actions">
 
-      <div class="form-actions">
+          <button type="submit" [disabled]="eventForm.invalid"> {{ editingId !== null ? 'Modifier' : 'Ajouter' }}
+          </button>
+          <button type="button" class="cancel" (click)="resetForm()" *ngIf="editingId !== null"> Annuler </button>
 
-        <button
-          type="submit"
-          [disabled]="eventForm.invalid">
-
-          {{ editingId !== null ? 'Modifier' : 'Ajouter' }}
-
-        </button>
-
-        <button
-          type="button"
-          class="cancel"
-          (click)="resetForm()"
-          *ngIf="editingId !== null">
-
-          Annuler
-
-        </button>
-
-      </div>
+        </div>
 
     </form>
   </div>
@@ -155,38 +86,22 @@
           <th>ACTIONS</th>
         </tr>
       </thead>
-
       <tbody>
-
         <tr *ngFor="let item of events">
-
           <td>{{ item.title | eventTitle:35 }}</td>
-
           <td>{{ item.startDate | date:'short' }}</td>
-
           <td>{{ item.endDate | date:'short' }}</td>
-
           <td>{{ item.capacity }}</td>
-
           <td>{{ item.venue?.name || item.venue?.id }}</td>
-
           <td>
-            <app-event-actions
-              [event]="item"
-              (edit)="editEvent($event)"
-              (delete)="deleteEvent($event)">
-            </app-event-actions>
+            <app-event-actions [event]="item" (edit)="editEvent($event)"
+              (delete)="deleteEvent($event)"></app-event-actions>
           </td>
-
         </tr>
-
         <tr *ngIf="events.length === 0">
           <td colspan="6">Aucun événement disponible</td>
         </tr>
-
       </tbody>
     </table>
-
   </div>
-
 </div>
