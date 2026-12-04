@@ -1,123 +1,204 @@
 
+/* PAGE */
 .event-page {
-  padding: 30px;
-  color: #263238;
+  padding: 10px;
+  background: #f8fafc;
+  font-family: Arial, sans-serif;
+  color: #334155;
 }
 
+/* HEADER */
 .page-header {
   margin-bottom: 25px;
 }
 
 .page-header h1 {
-  font-size: 28px;
+  color: #172554;
+  font-size: 26px;
   margin-bottom: 8px;
+  font-weight: bold;
 }
 
 .page-header p {
-  color: #777;
+  color: #64748b;
+  font-size: 14px;
 }
 
+/* FORMULAIRE */
 .event-form,
 .event-list {
   background: white;
   padding: 25px;
   border-radius: 12px;
   margin-bottom: 25px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+  border: 1px solid #f1f5f9;
 }
 
 .event-form h2,
 .event-list h2 {
-  margin-bottom: 20px;
-  font-size: 20px;
+  color: #172554;
+  font-size: 18px;
+  margin-bottom: 22px;
 }
 
-.event-form form {
-  display: grid;
-  gap: 10px;
+/* MODE MODIFICATION */
+.event-form.editing-mode {
+  border-left: 4px solid #2563eb;
 }
 
+/* LABELS */
 .event-form label {
-  font-weight: 600;
+  display: block;
+  color: #334155;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  margin-top: 15px;
 }
 
+/* CHAMPS */
 .event-form input,
-.event-form textarea {
+.event-form textarea,
+.event-form select {
   width: 100%;
-  padding: 11px;
-  border: 1px solid #ddd;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
   border-radius: 7px;
   font-size: 14px;
+  outline: none;
+  font-family: Arial, sans-serif;
   box-sizing: border-box;
+  background: white;
+  color: #334155;
+}
+
+.event-form input:focus,
+.event-form textarea:focus,
+.event-form select:focus {
+  border-color: #2563eb;
 }
 
 .event-form textarea {
-  min-height: 90px;
   resize: vertical;
+  min-height: 80px;
 }
 
+/* MESSAGES D'ERREUR */
+.event-form .error {
+  color: #dc2626;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+/* BOUTONS FORMULAIRE */
 .form-actions {
   display: flex;
   gap: 10px;
-  margin-top: 10px;
+  margin-top: 20px;
 }
 
 button {
   border: none;
-  border-radius: 6px;
-  padding: 10px 15px;
+  padding: 11px 18px;
+  border-radius: 7px;
   cursor: pointer;
-  background: #287b70;
+  font-weight: bold;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.form-actions button[type="submit"] {
+  background: #2563eb;
   color: white;
 }
 
-button.cancel {
-  background: #777;
+.form-actions button[type="submit"]:hover:not(:disabled) {
+  background: #1d4ed8;
 }
 
-button.edit {
-  background: #d49b36;
-  margin-right: 5px;
+.form-actions button[type="submit"]:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
 }
 
-button.delete {
-  background: #c94c4c;
+.form-actions .cancel {
+  background: #e2e8f0;
+  color: #334155;
 }
 
-table {
+.form-actions .cancel:hover {
+  background: #cbd5e1;
+}
+
+/* TABLEAU */
+.event-list h2 {
+  margin-bottom: 22px;
+}
+
+.event-list table {
   width: 100%;
   border-collapse: collapse;
 }
 
-th,
-td {
-  padding: 13px;
-  border-bottom: 1px solid #eee;
+.event-list thead {
+  background: #f8fafc;
+}
+
+.event-list th {
+  color: #64748b;
+  font-size: 12px;
   text-align: left;
+  padding: 15px;
+  white-space: nowrap;
 }
 
-th {
-  background: #f5f7f7;
-}
-
-.error {
-  color: #c62828;
-}
-
-/* Edit mode */
-.editing-mode {
-  border: 2px solid #d6a56c;
-}
-
-/* Validation messages */
-.error {
-  color: #dc2626;
+.event-list td {
+  padding: 16px 15px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #475569;
   font-size: 13px;
-  margin-top: 5px;
 }
 
-/* Disabled buttons */
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.event-list tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* LIGNE VIDE */
+.event-list td[colspan="6"] {
+  text-align: center;
+  padding: 30px;
+  color: #94a3b8;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .event-page {
+    padding: 10px;
+  }
+
+  .page-header h1 {
+    font-size: 22px;
+  }
+
+  .event-form,
+  .event-list {
+    padding: 15px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+
+  .event-list {
+    overflow-x: auto;
+  }
+
+  .event-list table {
+    min-width: 700px;
+  }
 }

@@ -1,23 +1,28 @@
 
+/* PAGE */
 .page-container {
   padding: 10px;
+  background: #f8fafc;
+  font-family: Arial, sans-serif;
 }
 
+/* HEADER */
 .page-header {
   margin-bottom: 25px;
 }
 
 .page-header h2 {
-  color: #20243a;
+  color: #172554;
   font-size: 26px;
   margin-bottom: 8px;
 }
 
 .page-header p {
-  color: #85899b;
+  color: #64748b;
   font-size: 14px;
 }
 
+/* CARDS */
 .form-card,
 .table-card {
   background: white;
@@ -27,12 +32,15 @@
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
 }
 
+/* TITRES */
 .form-card h3,
 .table-card h3 {
-  color: #20243a;
+  color: #172554;
+  font-size: 18px;
   margin-bottom: 22px;
 }
 
+/* FORMULAIRE */
 .form-group {
   margin-bottom: 18px;
 }
@@ -40,97 +48,125 @@
 .form-group label {
   display: block;
   margin-bottom: 8px;
-  color: #45495b;
-  font-size: 14px;
-  font-weight: 600;
+  color: #334155;
+  font-size: 13px;
+  font-weight: bold;
 }
 
 .form-group input,
 .form-group textarea {
   width: 100%;
   padding: 12px;
-  border: 1px solid #e0e2eb;
+  border: 1px solid #cbd5e1;
   border-radius: 7px;
   outline: none;
-  font-family: inherit;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
   box-sizing: border-box;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: #6558d3;
+  border-color: #2563eb;
 }
 
+.form-group textarea {
+  resize: vertical;
+}
+
+/* BOUTONS FORMULAIRE */
 button {
   border: none;
-  padding: 10px 16px;
-  border-radius: 6px;
+  padding: 11px 18px;
+  border-radius: 7px;
   cursor: pointer;
-  font-weight: 600;
-  margin-right: 5px;
+  font-weight: bold;
+  transition: 0.2s;
 }
 
 .btn-primary {
-  background: #6558d3;
+  background: #2563eb;
   color: white;
 }
 
-.btn-cancel {
-  background: #e8e9ef;
-  color: #45495b;
+.btn-primary:hover:not(:disabled) {
+  background: #1d4ed8;
 }
 
+.btn-cancel {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+/* TABLEAU */
 table {
   width: 100%;
   border-collapse: collapse;
 }
 
+thead {
+  background: #f8fafc;
+}
+
 th {
-  background: #f7f7fb;
-  color: #777b8e;
+  color: #64748b;
   text-align: left;
   padding: 15px;
   font-size: 12px;
 }
 
 td {
-  padding: 15px;
-  border-bottom: 1px solid #eeeef3;
-  color: #45495b;
-  font-size: 14px;
+  padding: 16px 15px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 13px;
 }
 
-.btn-edit {
-  background: #e8e5ff;
-  color: #6558d3;
+tbody tr:hover {
+  background: #f8fafc;
 }
 
-.btn-delete {
-  background: #ffe5e5;
-  color: #d93636;
-}
-
+/* EMPTY */
 .empty {
   text-align: center;
   padding: 25px;
-  color: #999;
+  color: #94a3b8;
 }
 
-/* Edit mode */
+/* EDIT MODE */
 .editing-mode {
-  border: 2px solid #d6a56c;
+  border-left: 4px solid #2563eb;
 }
 
-/* Validation messages */
+/* VALIDATION */
 .error {
   color: #dc2626;
-  font-size: 13px;
-  margin-top: 5px;
+  font-size: 12px;
+  margin-top: 6px;
 }
 
-/* Disabled buttons */
+/* DISABLED */
 button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .page-container {
+    padding: 10px;
+  }
+
+  .form-card,
+  .table-card {
+    padding: 15px;
+  }
+
+  .table-card {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 650px;
+  }
+}

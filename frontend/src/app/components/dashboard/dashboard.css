@@ -1,8 +1,11 @@
 
 .dashboard {
   padding: 10px;
+  background: #f8fafc;
+  font-family: Arial, sans-serif;
 }
 
+/* En-tête */
 .welcome h1 {
   font-size: 27px;
   color: #172554;
@@ -14,6 +17,7 @@
   margin-bottom: 30px;
 }
 
+/* Statistiques */
 .statistics {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -27,17 +31,26 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Icônes */
 .stat-icon {
   width: 55px;
   height: 55px;
+  min-width: 55px;
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 25px;
+  font-weight: bold;
 }
 
 .blue {
@@ -55,9 +68,21 @@
   color: #16a34a;
 }
 
+.orange {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+.pink {
+  background: #fce7f3;
+  color: #db2777;
+}
+
+/* Contenu des cartes */
 .stat-card p {
   color: #64748b;
   font-size: 13px;
+  margin: 0;
 }
 
 .stat-card h2 {
@@ -71,11 +96,13 @@
   font-size: 11px;
 }
 
+/* Information */
 .information {
   background: white;
   padding: 25px;
   margin-top: 30px;
   border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
 }
 
 .information h3 {
@@ -86,10 +113,22 @@
 .information p {
   color: #64748b;
   line-height: 1.7;
+  margin: 0;
 }
 
+/* Responsive */
 @media (max-width: 900px) {
   .statistics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .statistics {
     grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    padding: 20px;
   }
 }
