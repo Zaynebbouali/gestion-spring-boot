@@ -12,9 +12,10 @@
       <p class="error" *ngIf="titleInput.invalid && titleInput.touched">Le titre est obligatoire. </p>
 
       <label>Description</label>
-<textarea name="description"
+        <textarea name="description"
           [(ngModel)]="event.description"
-          placeholder="Description"></textarea>        <label>Date de début</label>
+          placeholder="Description"></textarea> 
+           <label>Date de début</label>
         <input type="datetime-local" name="startDate" [(ngModel)]="event.startDate" #startInput="ngModel" required>
 
         <p class="error" *ngIf="startInput.invalid && startInput.touched"> La date de début est obligatoire. </p>
