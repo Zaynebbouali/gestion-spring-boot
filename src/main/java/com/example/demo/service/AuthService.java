@@ -25,6 +25,7 @@ public class AuthService {
 
     public String login(String email, String password) {
 
+        // Vérification Admin avec BCrypt
         Admin admin = adminRepository.findByEmail(email).orElse(null);
 
         if (admin != null &&
@@ -32,10 +33,11 @@ public class AuthService {
             return "ADMIN";
         }
 
+        // Vérification User temporairement avec mot de passe simple
         User user = userRepository.findByEmail(email).orElse(null);
 
         if (user != null &&
-            passwordEncoder.matches(password, user.getPassword())) {
+            password.equals(user.getPassword())) {
             return "USER";
         }
 
