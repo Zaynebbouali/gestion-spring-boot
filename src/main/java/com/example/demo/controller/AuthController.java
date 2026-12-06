@@ -21,20 +21,31 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody Map<String, String> request) {
+    public ResponseEntity<?> login(
+            @RequestBody Map<String, String> request) {
 
         String email = request.get("email");
         String password = request.get("password");
 
         if (email == null || password == null ||
-                !authService.login(email, password)) {
+            email.isBlank() || password.isBlank()) {
 
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(Map.of("message", "Email ou mot de passe incorrect"));
+            return ResponseEntity.badRequest()
+                    .body(Map.of("message",
+                            "Email et mot de passe obligatoires"));
         }
 
-        return ResponseEntity.ok(
-                Map.of("message", "Connexion réussie")
-        );
+        String role = authService.login(email, password);
+
+        if (role == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("message",
+                            "Email ou mot de passe incorrect"));
+        }
+
+        return ResponseEntity.ok(Map.of(
+                "message", "Connexion réussie",
+                "role", role
+        ));
     }
 }
