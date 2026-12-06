@@ -1,7 +1,15 @@
 
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import {
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet,
+  Router,
+  NavigationEnd
+} from '@angular/router';
+import { filter, Subscription } from 'rxjs';
 
 import { EventService } from '../services/event';
 import { EventItem } from '../models/event';
@@ -10,11 +18,17 @@ import { ReservationService } from '../services/reservation';
 @Component({
   selector: 'app-user-space',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet
+  ],
   templateUrl: './user-space.html',
   styleUrl: './user-space.css'
 })
-export class UserSpaceComponent implements OnInit {
+export class UserSpaceComponent implements OnInit, OnDestroy {
 
   events: EventItem[] = [];
 
@@ -28,16 +42,34 @@ export class UserSpaceComponent implements OnInit {
   errorMessage = '';
   successMessage = '';
 
+  isMyReservations = false;
+
+  private routerSubscription?: Subscription;
+
   constructor(
     private eventService: EventService,
-    private reservationService: ReservationService
+    private reservationService: ReservationService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
     this.loadEvents();
+
+    this.isMyReservations =
+      this.router.url.startsWith('/user/my-reservations');
+
+    this.routerSubscription = this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe((event: NavigationEnd) => {
+        this.isMyReservations =
+          event.urlAfterRedirects.startsWith('/user/my-reservations');
+      });
   }
 
-  // Charger les événements
+  ngOnDestroy(): void {
+    this.routerSubscription?.unsubscribe();
+  }
+
   loadEvents(): void {
     this.loading = true;
     this.errorMessage = '';
@@ -55,7 +87,6 @@ export class UserSpaceComponent implements OnInit {
     });
   }
 
-  // Titre de l'événement sélectionné
   getSelectedEventTitle(): string {
     const event = this.events.find(
       e => e.id === this.selectedEventId
@@ -64,7 +95,6 @@ export class UserSpaceComponent implements OnInit {
     return event?.title || '';
   }
 
-  // Sélectionner un événement
   selectEvent(eventId: number): void {
     this.selectedEventId = eventId;
     this.seats = 1;
@@ -86,7 +116,6 @@ export class UserSpaceComponent implements OnInit {
     });
   }
 
-  // Annuler
   cancelReservation(): void {
     this.selectedEventId = 0;
     this.seats = 1;
@@ -95,7 +124,6 @@ export class UserSpaceComponent implements OnInit {
     this.successMessage = '';
   }
 
-  // Confirmer la réservation
   reserve(): void {
     this.errorMessage = '';
     this.successMessage = '';
@@ -162,7 +190,6 @@ export class UserSpaceComponent implements OnInit {
       });
   }
 
-  // Déconnexion
   logout(): void {
     sessionStorage.removeItem('isUserLoggedIn');
     sessionStorage.removeItem('userId');

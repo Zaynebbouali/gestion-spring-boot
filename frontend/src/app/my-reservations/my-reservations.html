@@ -1,0 +1,94 @@
+
+<div class="reservations-container">
+
+  <div class="page-header">
+    <div>
+      <h1>Mes réservations</h1>
+      <p>Consultez et gérez vos réservations d'événements.</p>
+    </div>
+
+    <span class="reservation-count">
+      {{ reservations.length }} réservation(s)
+    </span>
+  </div>
+
+  <!-- Messages -->
+  <div class="success-message" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Chargement -->
+  <div class="empty-state" *ngIf="loading">
+    Chargement de vos réservations...
+  </div>
+
+  <!-- Aucune réservation -->
+  <div class="empty-state"
+       *ngIf="!loading && reservations.length === 0 && !errorMessage">
+
+    <h2>Aucune réservation</h2>
+    <p>Vous n'avez pas encore réservé de place pour un événement.</p>
+
+    <a routerLink="/user-space">Découvrir les événements</a>
+  </div>
+
+  <!-- Liste des réservations -->
+  <div class="reservations-grid" *ngIf="!loading && reservations.length > 0">
+
+    <div class="reservation-card"
+         *ngFor="let reservation of reservations">
+
+      <div class="card-header">
+        <h2>{{ reservation.event.title }}</h2>
+
+        <span class="status"
+              [ngClass]="{
+                'confirmed': reservation.status === 'CONFIRMED',
+                'pending': reservation.status === 'PENDING',
+                'cancelled': reservation.status === 'CANCELLED'
+              }">
+          {{ reservation.status }}
+        </span>
+      </div>
+
+      <div class="reservation-details">
+
+        <p>
+          <strong>Nombre de places :</strong>
+          {{ reservation.seats }}
+        </p>
+
+        <p>
+          <strong>Date de réservation :</strong>
+          {{ reservation.reservationDate | date:'dd/MM/yyyy HH:mm' }}
+        </p>
+
+      </div>
+
+      <div class="card-footer">
+
+        <button
+          type="button"
+          class="cancel-button"
+          *ngIf="reservation.status !== 'CANCELLED'"
+          (click)="cancelReservation(reservation.id!)">
+
+          Annuler la réservation
+        </button>
+
+        <span *ngIf="reservation.status === 'CANCELLED'"
+              class="cancelled-text">
+          Réservation annulée
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

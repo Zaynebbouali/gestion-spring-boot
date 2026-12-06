@@ -64,4 +64,13 @@ export class ReservationService {
       `${this.apiUrl}/event/${eventId}/remaining`
     );
   }
+  getMyReservations(userId: number): Observable<Reservation[]> {
+  return this.http.get<Reservation[]>(
+    `${this.apiUrl}/user/${userId}`
+  );
+}
+
+cancelReservation(id: number): Observable<any> {
+  return this.http.put(`${this.apiUrl}/${id}/cancel`, {});
+}
 }

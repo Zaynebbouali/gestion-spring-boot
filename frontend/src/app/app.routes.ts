@@ -9,8 +9,12 @@ import { SpeakerComponent } from './components/speaker/speaker';
 import { EventComponent } from './components/event/event';
 import { UserComponent } from './components/user/user';
 import { ReservationComponent } from './components/reservation/reservation';
-import { UserSpaceComponent } from './user-space/user-space';import { authGuard } from './guards/auth.guard';
+import { UserSpaceComponent } from './user-space/user-space';
+import { MyReservationsComponent } from './my-reservations/my-reservations';
+
+import { authGuard } from './guards/auth.guard';
 import { userGuard } from './UserGuard/user.guard';
+
 export const routes: Routes = [
 
   // Connexion
@@ -24,37 +28,31 @@ export const routes: Routes = [
     component: DashboardComponent,
     canActivate: [authGuard]
   },
-
   {
     path: 'categories',
     component: CategoryComponent,
     canActivate: [authGuard]
   },
-
   {
     path: 'venues',
     component: VenueComponent,
     canActivate: [authGuard]
   },
-
   {
     path: 'events',
     component: EventComponent,
     canActivate: [authGuard]
   },
-
   {
     path: 'speakers',
     component: SpeakerComponent,
     canActivate: [authGuard]
   },
-
   {
     path: 'users',
     component: UserComponent,
     canActivate: [authGuard]
   },
-
   {
     path: 'reservations',
     component: ReservationComponent,
@@ -65,7 +63,13 @@ export const routes: Routes = [
   {
     path: 'user',
     component: UserSpaceComponent,
-    canActivate: [userGuard]
+    canActivate: [userGuard],
+    children: [
+      {
+        path: 'my-reservations',
+        component: MyReservationsComponent
+      }
+    ]
   },
 
   // Route inconnue

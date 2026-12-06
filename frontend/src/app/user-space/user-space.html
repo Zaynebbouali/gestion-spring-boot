@@ -14,9 +14,16 @@
     </div>
 
     <nav>
-      <a href="#" class="active">⌂ Accueil</a>
-      <a href="#events">▣ Événements</a>
-      <a href="#reservation">▤ Réserver</a>
+      <a routerLink="/user"
+         [routerLinkActiveOptions]="{ exact: true }"
+         routerLinkActive="active">
+        ⌂ Accueil
+      </a>
+
+      <a routerLink="/user/my-reservations"
+         routerLinkActive="active">
+        Mes réservations
+      </a>
     </nav>
 
     <div class="sidebar-bottom">
@@ -29,167 +36,140 @@
 
   <main class="main-content">
 
-    <header class="topbar">
-      <div>
-        <h1>Bienvenue dans votre espace !</h1>
-        <p>Découvrez les événements et réservez vos places.</p>
-      </div>
-      <div class="user-avatar">👤</div>
-    </header>
+    <!-- PAGE ACCUEIL -->
+    <div *ngIf="!isMyReservations">
 
-    <section class="welcome-card">
-      <div>
-        <h2>Découvrez nos événements</h2>
-        <p>Participez aux événements qui vous intéressent.</p>
-      </div>
-      <span>🎉</span>
-    </section>
+      <header class="topbar">
+        <div>
+          <h1>Bienvenue dans votre espace !</h1>
+          <p>Découvrez les événements et réservez vos places.</p>
+        </div>
+        <div class="user-avatar">👤</div>
+      </header>
 
-    <!-- ÉVÉNEMENTS -->
-    <section class="events-section" id="events">
+      <section class="welcome-card">
+        <div>
+          <h2>Découvrez nos événements</h2>
+          <p>Participez aux événements qui vous intéressent.</p>
+        </div>
+        <span>🎉</span>
+      </section>
 
-      <div class="section-header">
-        <h2>Événements disponibles</h2>
-        <span>{{ events.length }} événements</span>
-      </div>
+      <section class="events-section" id="events">
 
-      <p class="loading" *ngIf="loading">
-        Chargement des événements...
-      </p>
-
-      <p class="error" *ngIf="errorMessage && selectedEventId === 0">
-        {{ errorMessage }}
-      </p>
-
-      <div class="empty-state"
-           *ngIf="!loading && events.length === 0">
-        Aucun événement disponible.
-      </div>
-
-      <div class="events-grid">
-
-        <div *ngFor="let event of events" class="event-card">
-
-          <div class="event-icon">📅</div>
-
-          <h3>{{ event.title }}</h3>
-
-          <p class="description">
-            {{ event.description }}
-          </p>
-
-          <div class="event-details">
-
-            <p>
-              <strong>Date début :</strong>
-              {{ event.startDate }}
-            </p>
-
-            <p>
-              <strong>Date fin :</strong>
-              {{ event.endDate }}
-            </p>
-
-            <p>
-              <strong>Lieu :</strong>
-              {{ event.venue?.name || 'Non précisé' }}
-            </p>
-
-            <p>
-              <strong>Ville :</strong>
-              {{ event.venue?.city || 'Non précisée' }}
-            </p>
-
-            <p>
-              <strong>Capacité :</strong>
-              {{ event.capacity }} places
-            </p>
-
-            <p *ngIf="event.category">
-              <strong>Catégorie :</strong>
-              {{ event.category.name }}
-            </p>
-
-          </div>
-
-          <button
-            type="button"
-            class="reserve-btn"
-            (click)="selectEvent(event.id!)">
-            Réserver
-          </button>
-
+        <div class="section-header">
+          <h2>Événements disponibles</h2>
+          <span>{{ events.length }} événements</span>
         </div>
 
-      </div>
-
-    </section>
-
-    <!-- RÉSERVATION -->
-    <section
-      class="reservation-section"
-      id="reservation"
-      *ngIf="selectedEventId !== 0">
-
-      <div class="reservation-form">
-
-        <h2>Réserver des places</h2>
-
-        <p>
-          Événement sélectionné :
-          <strong>{{ getSelectedEventTitle() }}</strong>
+        <p class="loading" *ngIf="loading">
+          Chargement des événements...
         </p>
 
-        <p *ngIf="remainingSeats !== null"
-           class="available-seats">
-          Places restantes :
-          <strong>{{ remainingSeats }}</strong>
-        </p>
-
-        <label for="seats">Nombre de places</label>
-
-        <input
-          id="seats"
-          type="number"
-          [(ngModel)]="seats"
-          min="1"
-          step="1"
-          placeholder="Saisir le nombre de places">
-
-        <p class="error" *ngIf="errorMessage">
+        <p class="error" *ngIf="errorMessage && selectedEventId === 0">
           {{ errorMessage }}
         </p>
 
-        <div class="form-buttons">
+        <div class="empty-state"
+             *ngIf="!loading && events.length === 0">
+          Aucun événement disponible.
+        </div>
 
-          <button
-            type="button"
-            class="confirm-btn"
-            (click)="reserve()"
-            [disabled]="submitting || remainingSeats === null || remainingSeats === 0">
+        <div class="events-grid">
 
-            {{ submitting
-              ? 'Vérification en cours...'
-              : 'Confirmer la réservation' }}
+          <div *ngFor="let event of events" class="event-card">
 
-          </button>
+            <div class="event-icon">📅</div>
 
-          <button
-            type="button"
-            class="cancel-btn"
-            (click)="cancelReservation()">
-            Annuler
-          </button>
+            <h3>{{ event.title }}</h3>
+
+            <p class="description">{{ event.description }}</p>
+
+            <div class="event-details">
+
+              <p><strong>Date début :</strong> {{ event.startDate }}</p>
+              <p><strong>Date fin :</strong> {{ event.endDate }}</p>
+              <p><strong>Lieu :</strong> {{ event.venue?.name || 'Non précisé' }}</p>
+              <p><strong>Ville :</strong> {{ event.venue?.city || 'Non précisée' }}</p>
+              <p><strong>Capacité :</strong> {{ event.capacity }} places</p>
+
+              <p *ngIf="event.category">
+                <strong>Catégorie :</strong> {{ event.category.name }}
+              </p>
+
+            </div>
+
+            <button type="button"
+                    class="reserve-btn"
+                    (click)="selectEvent(event.id!)">
+              Réserver
+            </button>
+
+          </div>
 
         </div>
 
-      </div>
+      </section>
 
-    </section>
+      <section class="reservation-section"
+               id="reservation"
+               *ngIf="selectedEventId !== 0">
 
-    <p class="success" *ngIf="successMessage">
-      {{ successMessage }}
-    </p>
+        <div class="reservation-form">
+
+          <h2>Réserver des places</h2>
+
+          <p>
+            Événement sélectionné :
+            <strong>{{ getSelectedEventTitle() }}</strong>
+          </p>
+
+          <p *ngIf="remainingSeats !== null"
+             class="available-seats">
+            Places restantes : <strong>{{ remainingSeats }}</strong>
+          </p>
+
+          <label for="seats">Nombre de places</label>
+
+          <input id="seats"
+                 type="number"
+                 [(ngModel)]="seats"
+                 min="1"
+                 step="1"
+                 placeholder="Saisir le nombre de places">
+
+          <p class="error" *ngIf="errorMessage">
+            {{ errorMessage }}
+          </p>
+
+          <div class="form-buttons">
+
+            <button type="button"
+                    class="confirm-btn"
+                    (click)="reserve()"
+                    [disabled]="submitting || remainingSeats === null || remainingSeats === 0">
+              {{ submitting ? 'Vérification en cours...' : 'Confirmer la réservation' }}
+            </button>
+
+            <button type="button"
+                    class="cancel-btn"
+                    (click)="cancelReservation()">
+              Annuler
+            </button>
+
+          </div>
+
+        </div>
+      </section>
+
+      <p class="success" *ngIf="successMessage">
+        {{ successMessage }}
+      </p>
+
+    </div>
+
+    <!-- PAGE MES RÉSERVATIONS À DROITE -->
+    <router-outlet></router-outlet>
 
   </main>
 
