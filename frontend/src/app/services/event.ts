@@ -13,18 +13,22 @@ export class EventService {
 
   constructor(private http: HttpClient) {}
 
+  // Afficher les événements
   getEvents(): Observable<EventItem[]> {
     return this.http.get<EventItem[]>(this.apiUrl);
   }
 
+  // Ajouter un événement
   addEvent(event: EventItem): Observable<EventItem> {
     return this.http.post<EventItem>(this.apiUrl, event);
   }
 
+  // Modifier un événement
   updateEvent(id: number, event: EventItem): Observable<EventItem> {
     return this.http.put<EventItem>(`${this.apiUrl}/${id}`, event);
   }
 
+  // Supprimer un événement
   deleteEvent(id: number): Observable<number> {
     return this.http.delete<number>(`${this.apiUrl}/${id}`);
   }

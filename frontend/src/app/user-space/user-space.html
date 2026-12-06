@@ -1,1 +1,196 @@
-<p>user-space works!</p>
+
+<div class="dashboard-layout">
+
+  <aside class="sidebar">
+
+    <h2 class="logo">Event<span>Hub</span></h2>
+
+    <div class="profile">
+      <div class="profile-icon">👤</div>
+      <div>
+        <h3>Mon espace</h3>
+        <p>Utilisateur</p>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#" class="active">⌂ Accueil</a>
+      <a href="#events">▣ Événements</a>
+      <a href="#reservation">▤ Réserver</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button type="button" (click)="logout()">
+        ↪ Déconnexion
+      </button>
+    </div>
+
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <h1>Bienvenue dans votre espace !</h1>
+        <p>Découvrez les événements et réservez vos places.</p>
+      </div>
+      <div class="user-avatar">👤</div>
+    </header>
+
+    <section class="welcome-card">
+      <div>
+        <h2>Découvrez nos événements</h2>
+        <p>Participez aux événements qui vous intéressent.</p>
+      </div>
+      <span>🎉</span>
+    </section>
+
+    <!-- ÉVÉNEMENTS -->
+    <section class="events-section" id="events">
+
+      <div class="section-header">
+        <h2>Événements disponibles</h2>
+        <span>{{ events.length }} événements</span>
+      </div>
+
+      <p class="loading" *ngIf="loading">
+        Chargement des événements...
+      </p>
+
+      <p class="error" *ngIf="errorMessage && selectedEventId === 0">
+        {{ errorMessage }}
+      </p>
+
+      <div class="empty-state"
+           *ngIf="!loading && events.length === 0">
+        Aucun événement disponible.
+      </div>
+
+      <div class="events-grid">
+
+        <div *ngFor="let event of events" class="event-card">
+
+          <div class="event-icon">📅</div>
+
+          <h3>{{ event.title }}</h3>
+
+          <p class="description">
+            {{ event.description }}
+          </p>
+
+          <div class="event-details">
+
+            <p>
+              <strong>Date début :</strong>
+              {{ event.startDate }}
+            </p>
+
+            <p>
+              <strong>Date fin :</strong>
+              {{ event.endDate }}
+            </p>
+
+            <p>
+              <strong>Lieu :</strong>
+              {{ event.venue?.name || 'Non précisé' }}
+            </p>
+
+            <p>
+              <strong>Ville :</strong>
+              {{ event.venue?.city || 'Non précisée' }}
+            </p>
+
+            <p>
+              <strong>Capacité :</strong>
+              {{ event.capacity }} places
+            </p>
+
+            <p *ngIf="event.category">
+              <strong>Catégorie :</strong>
+              {{ event.category.name }}
+            </p>
+
+          </div>
+
+          <button
+            type="button"
+            class="reserve-btn"
+            (click)="selectEvent(event.id!)">
+            Réserver
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- RÉSERVATION -->
+    <section
+      class="reservation-section"
+      id="reservation"
+      *ngIf="selectedEventId !== 0">
+
+      <div class="reservation-form">
+
+        <h2>Réserver des places</h2>
+
+        <p>
+          Événement sélectionné :
+          <strong>{{ getSelectedEventTitle() }}</strong>
+        </p>
+
+        <p *ngIf="remainingSeats !== null"
+           class="available-seats">
+          Places restantes :
+          <strong>{{ remainingSeats }}</strong>
+        </p>
+
+        <label for="seats">Nombre de places</label>
+
+        <input
+          id="seats"
+          type="number"
+          [(ngModel)]="seats"
+          min="1"
+          step="1"
+          placeholder="Saisir le nombre de places">
+
+        <p class="error" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </p>
+
+        <div class="form-buttons">
+
+          <button
+            type="button"
+            class="confirm-btn"
+            (click)="reserve()"
+            [disabled]="submitting || remainingSeats === null || remainingSeats === 0">
+
+            {{ submitting
+              ? 'Vérification en cours...'
+              : 'Confirmer la réservation' }}
+
+          </button>
+
+          <button
+            type="button"
+            class="cancel-btn"
+            (click)="cancelReservation()">
+            Annuler
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <p class="success" *ngIf="successMessage">
+      {{ successMessage }}
+    </p>
+
+  </main>
+
+</div>
