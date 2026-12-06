@@ -4,6 +4,8 @@ import { CategoryService } from '../../services/category';
 import { VenueService } from '../../services/venue';
 import { EventService } from '../../services/event';
 import { SpeakerService } from '../../services/speaker';
+import { UserService } from '../../services/user';
+import { ReservationService } from '../../services/reservation';
 
 
 @Component({
@@ -19,6 +21,8 @@ export class DashboardComponent implements OnInit {
   totalCapacity = 0;
   totalEvents = 0;
   totalSpeakers = 0;
+  totalUsers = 0;
+  totalReservations = 0;
 
 
   constructor(
@@ -26,6 +30,8 @@ export class DashboardComponent implements OnInit {
     private venueService: VenueService,
     private eventService: EventService,
     private speakerService: SpeakerService,
+    private userService: UserService,
+    private reservationService: ReservationService
 
     
   ) {}
@@ -63,7 +69,19 @@ export class DashboardComponent implements OnInit {
       next: (data) => {
         this.totalEvents = data.length;
       }
+      
     });
+    this.userService.getUsers().subscribe({
+  next: (data) => {
+    this.totalUsers = data.length;
+  }
+});
+
+this.reservationService.getReservations().subscribe({
+  next: (data) => {
+    this.totalReservations = data.length;
+  }
+});
 
    
   }
