@@ -38,10 +38,19 @@ export class LoginComponent {
       email: this.email.trim(),
       password: this.password
     }).subscribe({
-      next: () => {
+      next: (response: any) => {
         this.isLoading = false;
-        sessionStorage.setItem('isAdminLoggedIn', 'true');
-        this.router.navigate(['/dashboard']);
+
+        if (response.role === 'ADMIN') {
+          sessionStorage.setItem('isAdminLoggedIn', 'true');
+          sessionStorage.removeItem('isUserLoggedIn');
+          this.router.navigate(['/dashboard']);
+        }
+        else if (response.role === 'USER') {
+          sessionStorage.setItem('isUserLoggedIn', 'true');
+          sessionStorage.removeItem('isAdminLoggedIn');
+          this.router.navigate(['/user']);
+        }
       },
       error: () => {
         this.isLoading = false;

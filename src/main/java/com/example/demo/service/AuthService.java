@@ -1,6 +1,8 @@
 
 package com.example.demo.service;
 
+import java.util.Map;
+
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -23,22 +25,26 @@ public class AuthService {
         this.passwordEncoder = new BCryptPasswordEncoder();
     }
 
-    public String login(String email, String password) {
+    public Map<String, Object> login(String email, String password) {
 
         // Vérification Admin avec BCrypt
         Admin admin = adminRepository.findByEmail(email).orElse(null);
 
         if (admin != null &&
             passwordEncoder.matches(password, admin.getPassword())) {
-            return "ADMIN";
+
+            return Map.of("role", "ADMIN");
         }
 
-        // Vérification User temporairement avec mot de passe simple
+        // Vérification User
         User user = userRepository.findByEmail(email).orElse(null);
 
-        if (user != null &&
-            password.equals(user.getPassword())) {
-            return "USER";
+        if (user != null && password.equals(user.getPassword())) {
+
+            return Map.of(
+                "role", "USER",
+                "userId", user.getId()
+            );
         }
 
         return null;

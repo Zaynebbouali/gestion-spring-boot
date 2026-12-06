@@ -10,6 +10,7 @@ export interface LoginRequest {
 
 export interface LoginResponse {
   message: string;
+  role: string;
 }
 
 @Injectable({

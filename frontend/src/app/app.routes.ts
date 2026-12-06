@@ -5,19 +5,20 @@ import { DashboardComponent } from './components/dashboard/dashboard';
 import { CategoryComponent } from './components/category/category';
 import { VenueComponent } from './components/venue/venue';
 import { LoginComponent } from './components/login/login';
-
-import { authGuard } from './guards/auth.guard';
 import { SpeakerComponent } from './components/speaker/speaker';
 import { EventComponent } from './components/event/event';
 import { UserComponent } from './components/user/user';
 import { ReservationComponent } from './components/reservation/reservation';
-
+import { UserSpaceComponent } from './user-space/user-space';import { authGuard } from './guards/auth.guard';
+import { userGuard } from './UserGuard/user.guard';
 export const routes: Routes = [
 
+  // Connexion
   { path: 'login', component: LoginComponent },
 
   { path: '', redirectTo: 'login', pathMatch: 'full' },
 
+  // Espace Admin
   {
     path: 'dashboard',
     component: DashboardComponent,
@@ -36,12 +37,37 @@ export const routes: Routes = [
     canActivate: [authGuard]
   },
 
-  { path: 'events', component: EventComponent, canActivate: [authGuard]},
+  {
+    path: 'events',
+    component: EventComponent,
+    canActivate: [authGuard]
+  },
 
-  { path: 'speakers', component: SpeakerComponent, canActivate: [authGuard]},
-  { path: 'users', component: UserComponent, canActivate: [authGuard] },
- { path: 'reservations', component: ReservationComponent, canActivate: [authGuard] },
+  {
+    path: 'speakers',
+    component: SpeakerComponent,
+    canActivate: [authGuard]
+  },
 
+  {
+    path: 'users',
+    component: UserComponent,
+    canActivate: [authGuard]
+  },
+
+  {
+    path: 'reservations',
+    component: ReservationComponent,
+    canActivate: [authGuard]
+  },
+
+  // Espace User
+  {
+    path: 'user',
+    component: UserSpaceComponent,
+    canActivate: [userGuard]
+  },
+
+  // Route inconnue
   { path: '**', redirectTo: 'login' }
-
 ];
