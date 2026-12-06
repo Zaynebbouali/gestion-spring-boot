@@ -1,25 +1,31 @@
-
+```html
 <div class="login-page">
 
   <div class="login-card">
 
+    <!-- Logo -->
     <div class="login-logo">
       <div class="logo-icon">GR</div>
       <h2>GestionReservation</h2>
       <p>Administration</p>
     </div>
 
+    <!-- Bienvenue -->
     <div class="welcome-section">
       <h1>Bienvenue !</h1>
       <p>Connectez-vous à votre espace administrateur.</p>
     </div>
 
+    <!-- Formulaire -->
     <form (ngSubmit)="login()">
 
+      <!-- Email -->
       <div class="form-group">
         <label for="email">Adresse email</label>
+
         <div class="input-container">
           <span>✉</span>
+
           <input
             id="email"
             type="email"
@@ -30,10 +36,13 @@
         </div>
       </div>
 
+      <!-- Mot de passe -->
       <div class="form-group">
         <label for="password">Mot de passe</label>
+
         <div class="input-container">
           <span>🔒</span>
+
           <input
             id="password"
             [type]="showPassword ? 'text' : 'password'"
@@ -41,6 +50,7 @@
             [(ngModel)]="password"
             placeholder="Entrez votre mot de passe"
             required>
+
           <button
             type="button"
             class="toggle-password"
@@ -50,19 +60,39 @@
         </div>
       </div>
 
+      <!-- Message d'erreur -->
       @if (errorMessage) {
         <div class="error-message">
           {{ errorMessage }}
         </div>
       }
 
-      <button type="submit" class="login-button" [disabled]="isLoading">
-        {{ isLoading ? 'Connexion...' : 'Se connecter' }}
-        <span>→</span>
-      </button>
+      <!-- Boutons -->
+      <div class="login-actions">
+
+        <button
+          type="submit"
+          class="login-button"
+          [disabled]="isLoading">
+
+          {{ isLoading ? 'Connexion...' : 'Se connecter' }}
+          <span>→</span>
+        </button>
+
+        <button
+          type="button"
+          class="register-button"
+          routerLink="/register">
+
+          S'inscrire
+          <span>＋</span>
+        </button>
+
+      </div>
 
     </form>
 
+    <!-- Footer -->
     <div class="login-footer">
       <p>© 2026 GestionReservation. Tous droits réservés.</p>
     </div>
@@ -70,3 +100,4 @@
   </div>
 
 </div>
+```

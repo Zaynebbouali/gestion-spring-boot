@@ -183,4 +183,48 @@
   .login-card {
     padding: 32px 23px;
   }
+
+
+}
+.login-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.login-actions button {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-button {
+  background: #4f46e5;
+  color: white;
+  border: 1px solid #4f46e5;
+}
+
+.login-button:hover {
+  background: #3730a3;
+}
+
+.login-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.register-button {
+  background: white;
+  color: #4f46e5;
+  border: 1px solid #4f46e5;
+}
+
+.register-button:hover {
+  background: #4f46e5;
+  color: white;
 }
