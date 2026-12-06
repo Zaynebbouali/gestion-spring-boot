@@ -1,0 +1,137 @@
+
+<div class="page-container">
+
+  <div class="page-header">
+    <div>
+      <h1>Gestion des réservations</h1>
+      <p>Ajouter, modifier et gérer les réservations</p>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <h2>{{ editingId === null ? 'Ajouter une réservation' : 'Modifier une réservation' }}</h2>
+
+    <form (ngSubmit)="saveReservation()">
+
+      <div class="form-group">
+        <label>Utilisateur</label>
+        <select name="userId"
+          [(ngModel)]="reservation.userId"
+          [disabled]="editingId !== null"
+          required>
+          <option [ngValue]="0">Sélectionner un utilisateur</option>
+          <option *ngFor="let user of users" [ngValue]="user.id">
+            {{ user.firstName }} {{ user.lastName }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Événement</label>
+        <select name="eventId"
+          [(ngModel)]="reservation.eventId"
+          (ngModelChange)="onEventChange()"
+          [disabled]="editingId !== null"
+          required>
+          <option [ngValue]="0">Sélectionner un événement</option>
+          <option *ngFor="let event of events" [ngValue]="event.id">
+            {{ event.title }}
+          </option>
+        </select>
+      </div>
+
+      <div class="remaining-info" *ngIf="remainingSeats !== null">
+        Places restantes : <strong>{{ remainingSeats }}</strong>
+      </div>
+
+      <div class="form-group">
+        <label>Nombre de places</label>
+        <input type="number" name="seats"
+          [(ngModel)]="reservation.seats" min="1" required>
+      </div>
+
+      <div class="form-group" *ngIf="editingId !== null">
+        <label>Statut</label>
+        <select name="status" [(ngModel)]="reservation.status">
+          <option value="PENDING">En attente</option>
+          <option value="CONFIRMED">Confirmée</option>
+          <option value="CANCELLED">Annulée</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">
+          {{ editingId === null ? 'Ajouter' : 'Enregistrer les modifications' }}
+        </button>
+
+        <button *ngIf="editingId !== null"
+          type="button" class="btn-cancel" (click)="resetForm()">
+          Annuler
+        </button>
+      </div>
+    </form>
+
+    <p class="success-message" *ngIf="successMessage">{{ successMessage }}</p>
+    <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </div>
+
+  <div class="table-card">
+    <div class="table-header">
+      <h2>Liste des réservations</h2>
+      <input type="text" name="search"
+        placeholder="Rechercher..."
+        [(ngModel)]="searchTerm">
+    </div>
+
+    <p *ngIf="loading" class="empty-message">Chargement...</p>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Utilisateur</th>
+            <th>Événement</th>
+            <th>Date</th>
+            <th>Places</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of filteredReservations">
+            <td>{{ item.id }}</td>
+            <td>{{ item.user?.firstName }} {{ item.user?.lastName }}</td>
+            <td>{{ item.event?.title }}</td>
+            <td>{{ item.reservationDate ? (item.reservationDate | date:'dd/MM/yyyy HH:mm') : '-' }}</td>
+            <td>{{ item.seats }}</td>
+            <td>
+              <span class="status"
+                [ngClass]="{
+                  'pending': item.status === 'PENDING',
+                  'confirmed': item.status === 'CONFIRMED',
+                  'cancelled': item.status === 'CANCELLED'
+                }">
+                {{ item.status }}
+              </span>
+            </td>
+            <td>
+              <app-reservation-actions
+                [reservation]="item"
+                (edit)="editReservation($event)"
+                (delete)="deleteReservation($event)">
+              </app-reservation-actions>
+            </td>
+          </tr>
+
+          <tr *ngIf="!loading && filteredReservations.length === 0">
+            <td colspan="7" class="empty-message">
+              Aucune réservation trouvée.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

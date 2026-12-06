@@ -1,0 +1,153 @@
+
+<div class="page-container">
+
+  <div class="page-header">
+    <h2>Gestion des Utilisateurs</h2>
+    <p>Ajouter, modifier et supprimer les utilisateurs</p>
+  </div>
+
+  <!-- FORMULAIRE -->
+  <div class="form-card" [ngClass]="{'editing-mode': editing}">
+
+    <h3>
+      {{ editing ? 'Modifier un utilisateur' : 'Ajouter un utilisateur' }}
+    </h3>
+
+    <form #userForm="ngForm" (ngSubmit)="saveUser()">
+
+      <div class="form-group">
+        <label>Prénom *</label>
+
+        <input
+          type="text"
+          name="firstName"
+          [(ngModel)]="user.firstName"
+          #firstNameInput="ngModel"
+          placeholder="Ex : Ahmed"
+          required>
+
+        <p class="error" *ngIf="firstNameInput.invalid && firstNameInput.touched">
+          Le prénom est obligatoire.
+        </p>
+      </div>
+
+      <div class="form-group">
+        <label>Nom *</label>
+
+        <input
+          type="text"
+          name="lastName"
+          [(ngModel)]="user.lastName"
+          #lastNameInput="ngModel"
+          placeholder="Ex : Ben Ali"
+          required>
+
+        <p class="error" *ngIf="lastNameInput.invalid && lastNameInput.touched">
+          Le nom est obligatoire.
+        </p>
+      </div>
+
+      <div class="form-group">
+        <label>Email *</label>
+
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="user.email"
+          #emailInput="ngModel"
+          placeholder="Ex : ahmed@gmail.com"
+          required
+          email>
+
+        <p class="error" *ngIf="emailInput.invalid && emailInput.touched">
+          Veuillez saisir un email valide.
+        </p>
+      </div>
+
+      <div class="form-group">
+        <label>Téléphone</label>
+
+        <input
+          type="tel"
+          name="phone"
+          [(ngModel)]="user.phone"
+          placeholder="Ex : 22123456">
+      </div>
+
+      <button
+        type="submit"
+        class="btn-primary"
+        [disabled]="userForm.invalid">
+        {{ editing ? 'Modifier' : 'Ajouter' }}
+      </button>
+
+      <button
+        type="button"
+        class="btn-cancel"
+        *ngIf="editing"
+        (click)="resetForm()">
+        Annuler
+      </button>
+
+    </form>
+  </div>
+
+  <!-- TABLEAU -->
+  <div class="table-card">
+
+    <div class="table-header">
+      <h3>Liste des utilisateurs</h3>
+
+      <input
+        type="text"
+        class="search-input"
+        [(ngModel)]="searchText"
+        placeholder="Rechercher un utilisateur...">
+    </div>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>PRÉNOM</th>
+          <th>NOM</th>
+          <th>EMAIL</th>
+          <th>TÉLÉPHONE</th>
+          <th>ACTIONS</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let item of filteredUsers">
+
+          <td>{{ item.id }}</td>
+          <td>{{ item.firstName }}</td>
+          <td>{{ item.lastName }}</td>
+          <td>{{ item.email }}</td>
+          <td>{{ item.phone || '-' }}</td>
+
+          <td>
+            <app-user-actions
+              [user]="item"
+              (edit)="editUser($event)"
+              (delete)="deleteUser($event)">
+            </app-user-actions>
+          </td>
+
+        </tr>
+
+        <tr *ngIf="filteredUsers.length === 0">
+          <td colspan="6" class="empty">
+            Aucun utilisateur disponible
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
